@@ -49,6 +49,7 @@ import { isMp, isSpeaker } from "./format.js";
 import { useSettings } from "./settingsContext.js";
 import { ConstitutionBrowser } from "./constitutionBrowser.js";
 import { EntityLink } from "./ui/entityLink.js";
+import { PoliticianPortrait } from "./ui/portrait.js";
 import { WhyPanel } from "./ui/whyPanel.js";
 import {
   billStatusLabel,
@@ -758,12 +759,13 @@ export function AssemblyPage(props: {
           </span>
         </div>
       </section>
-      <section className="assembly-chamber-stage" aria-label="Chamber and leadership">
-        <div className="assembly-chamber-main">
+      <section className="assembly-chamber-stage assembly-diegetic-stage" aria-label="Chamber and leadership">
+        <div className="assembly-chamber-main chamber-hemicycle-overlay">
           <div className="assembly-chamber-caption">
-            <strong>National Assembly chamber</strong>
+            <strong>The Assembly</strong>
             <span className="muted">
-              Leadership and composition shown together · outlined seats are leadership
+              {mps.length} sitting of {seatCount} · majority at {majority} · outlined seats are
+              leadership
             </span>
           </div>
           <AssemblyHemicycle
@@ -795,10 +797,6 @@ export function AssemblyPage(props: {
               />
             ))}
           </div>
-          <p className="majority-note muted">
-            Majority at {majority} · {mps.length} sitting of {seatCount} · composition, not a vote
-            forecast
-          </p>
           <div className="composition-legend">
             {partyRanks.map(([party, n]) => (
               <span key={party} className={party === playerParty ? "player-party" : undefined}>
@@ -817,44 +815,143 @@ export function AssemblyPage(props: {
             ))}
           </div>
         </div>
-        <aside className="assembly-leadership-rail" aria-label="Assembly leadership">
-          <div className="assembly-speaker-desk">
-            <span className="kicker">Presiding officer</span>
+        <aside className="major-figures-rail" aria-label="Major figures">
+          <span className="kicker">Major figures</span>
+          {speakerHolderId ? (
             <button
               type="button"
-              className="assembly-leader-pick"
-              disabled={!speakerHolderId}
-              onClick={() => speakerHolderId && setSelectedMember(speakerHolderId)}
+              className="major-figure-card"
+              onClick={() => setSelectedMember(speakerHolderId)}
             >
-              <strong>
-                {speakerHolderId
-                  ? politicianDisplayName(props.catalog, speakerHolderId)
-                  : "Speaker vacant"}
-              </strong>
-              <small>Speaker of the National Assembly</small>
+              <PoliticianPortrait
+                politicianId={speakerHolderId}
+                world={props.world}
+                snap={props.snap}
+                size={88}
+                label={politicianDisplayName(props.catalog, speakerHolderId)}
+              />
+              <div>
+                <strong>{politicianDisplayName(props.catalog, speakerHolderId)}</strong>
+                <small>Assembly Speaker</small>
+              </div>
             </button>
-          </div>
-          <div className="assembly-delegation-leaders">
-            <span className="kicker">Delegation leadership</span>
-            {delegationLeaders.map((row) => (
-              <button
-                type="button"
-                key={row.partyId}
-                onClick={() => setSelectedMember(row.leaderId)}
-              >
-                <span
-                  className="party-swatch"
-                  style={{ background: partyColor(props.world, row.partyId) }}
-                />
-                <strong>{partyDisplayName(props.world, row.partyId, props.snap)}</strong>
+          ) : (
+            <div className="major-figure-card vacant">
+              <strong>Speaker vacant</strong>
+            </div>
+          )}
+          {delegationLeaders.slice(0, 3).map((row, index) => (
+            <button
+              type="button"
+              key={row.partyId}
+              className="major-figure-card"
+              onClick={() => setSelectedMember(row.leaderId)}
+            >
+              <PoliticianPortrait
+                politicianId={row.leaderId}
+                world={props.world}
+                snap={props.snap}
+                size={88}
+                label={politicianDisplayName(props.catalog, row.leaderId)}
+              />
+              <div>
+                <strong>{politicianDisplayName(props.catalog, row.leaderId)}</strong>
                 <small>
-                  Floor leader · {politicianDisplayName(props.catalog, row.leaderId)}
-                  {row.whipId ? ` · Whip ${politicianDisplayName(props.catalog, row.whipId)}` : ""}
+                  {index === 0 && row.partyId === playerParty
+                    ? "Your floor leader"
+                    : index === 0
+                      ? "Party leader"
+                      : "Leader of the opposition bloc"}
+                  {" · "}
+                  {partyDisplayName(props.world, row.partyId, props.snap)}
                 </small>
-              </button>
-            ))}
-          </div>
+              </div>
+            </button>
+          ))}
         </aside>
+        <div className="assembly-diegetic-bottom">
+          <div className="hud-panel assembly-relationships" aria-label="Key relationships">
+            <header className="hud-panel-head">
+              <span className="kicker">Key relationships</span>
+            </header>
+            <ul>
+              {delegationLeaders.slice(0, 4).map((row) => {
+                const ally = row.partyId === playerParty;
+                const gov = governmentAlignedPartyIds.has(row.partyId);
+                return (
+                  <li key={`rel-${row.partyId}`}>
+                    <PoliticianPortrait
+                      politicianId={row.leaderId}
+                      world={props.world}
+                      snap={props.snap}
+                      size={36}
+                    />
+                    <div>
+                      <strong>{politicianDisplayName(props.catalog, row.leaderId)}</strong>
+                      <small>{partyDisplayName(props.world, row.partyId, props.snap)}</small>
+                    </div>
+                    <span className={`rel-tag ${ally ? "ally" : gov ? "potential" : "rival"}`}>
+                      {ally ? "Ally" : gov ? "Potential ally" : "Rival"}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div className="hud-panel assembly-agenda-hud" aria-label="Legislative agenda">
+            <header className="hud-panel-head">
+              <span className="kicker">Legislative agenda</span>
+            </header>
+            <ul>
+              {Object.values(props.snap.legislatureRuntime.bills)
+                .filter((b) =>
+                  ["committee", "floor_scheduled", "repassage_scheduled", "sent_to_president"].includes(
+                    b.status,
+                  ),
+                )
+                .slice(0, 4)
+                .map((b) => (
+                  <li key={b.id}>
+                    <button type="button" onClick={() => props.setSelectedBill(b.id)}>
+                      <strong>{b.title}</strong>
+                      <small>{billStatusLabel(b.status)}</small>
+                    </button>
+                  </li>
+                ))}
+              {Object.values(props.snap.legislatureRuntime.bills).filter((b) =>
+                ["committee", "floor_scheduled", "repassage_scheduled", "sent_to_president"].includes(
+                  b.status,
+                ),
+              ).length === 0 ? (
+                <li className="muted">No active floor business.</li>
+              ) : null}
+            </ul>
+          </div>
+          {Object.values(props.snap.legislatureRuntime.bills).find((b) =>
+            ["floor_scheduled", "repassage_scheduled"].includes(b.status),
+          ) ? (
+            <button
+              type="button"
+              className="parchment-bill-card"
+              onClick={() => {
+                const active = Object.values(props.snap.legislatureRuntime.bills).find((b) =>
+                  ["floor_scheduled", "repassage_scheduled"].includes(b.status),
+                );
+                if (active) props.setSelectedBill(active.id);
+              }}
+            >
+              <span className="kicker">Assembly Bill</span>
+              <strong>
+                {
+                  Object.values(props.snap.legislatureRuntime.bills).find((b) =>
+                    ["floor_scheduled", "repassage_scheduled"].includes(b.status),
+                  )?.title
+                }
+              </strong>
+              <small>Tied for the floor — open dossier</small>
+            </button>
+          ) : null}
+        </div>
       </section>
       {selectedMember ? (
         <div className="assembly-member-inspector">

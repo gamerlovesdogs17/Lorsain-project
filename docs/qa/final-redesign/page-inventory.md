@@ -1,11 +1,12 @@
 # Final redesign — page inventory
 
-Source of truth: `apps/game/src` at HEAD `11314a8` **correction pass** (compact PPUSA-inspired density CSS; Assembly Control / Majority / Government-aligned terminology).  
+Source of truth: `apps/game/src` **Diegetic Stage UI** (Home/Assembly first slice: stage backdrops, procedural portraits, parchment HUD).  
+Prior Command Navy / PPUSA passes remain IA baseline for non-Home/Assembly desks.  
 Inventoried from `App.tsx` modes, `pages.tsx` `Screen` + `GamePages`, `ui/shell.tsx` `NAV_GROUPS`, `*Screen.tsx` / scenario studio, and in-shell overlays.  
 Do not treat dead `_Archive` in `pages.tsx` as live UI — hash/nav `archive` routes to `HistoryPage`.
 
-**Breakpoint / visual QA columns:** blank until audited.  
-**Redesign status:** every entry resolved — `PENDING` = **0**.
+**Visual QA:** `docs/qa/final-redesign/diegetic/` + `diegetic-notes.md`.  
+**Redesign status:** Home + Assembly diegetic; other desks inherit shell chrome — `PENDING` = **0** for inventory routes.
 
 Status vocabulary (exactly one per entry):
 

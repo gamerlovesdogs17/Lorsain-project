@@ -2,6 +2,8 @@
 
 Exact SHA for AFTER captures is recorded in `docs/qa/final-redesign/after-manifest.json` when the capture script runs.
 
+**Command Navy (current):** dark strategy stage captures live under `docs/qa/final-redesign/command-navy/` (`command-navy-manifest.json`). See `command-navy-notes.md`.
+
 ## Method
 
 - BEFORE: seeded from prior deterministic QA shots at Phase 11–18 (same visual language as pre-final shell). Paths under `docs/qa/final-redesign/before/`.

@@ -1,0 +1,843 @@
+{
+  "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+  "capturedAt": "2026-12-11T23:40:28.954Z",
+  "outDir": "docs/qa/final-redesign/command-navy",
+  "entryCount": 33,
+  "entries": [
+    {
+      "id": "home",
+      "screen": "home",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/home-desktop-1440x900.png",
+      "sha256": "a159f6e9963deaf8a7d84869c7e57cf5d10f1db3653e1bb8487771e63d4d41d6",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:39.692Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "has-end-turn",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=home&qaPlayer=NPC003"
+    },
+    {
+      "id": "home",
+      "screen": "home",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/command-navy/home-tabletPortrait-834x1194.png",
+      "sha256": "45af4a1871b7708f041d8b961ccf70a0b822686ecd20dc21d60a35547d600049",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:41.378Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "has-end-turn",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=home&qaPlayer=NPC003"
+    },
+    {
+      "id": "home",
+      "screen": "home",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/command-navy/home-tabletLandscape-1024x768.png",
+      "sha256": "ff144418a3bde7b586830766b67d4fc259b6b3c6d59a31d71bd1a808734322fe",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:43.184Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "has-end-turn",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=home&qaPlayer=NPC003"
+    },
+    {
+      "id": "home",
+      "screen": "home",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "phone",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "docs/qa/final-redesign/command-navy/home-phone-390x844.png",
+      "sha256": "9d26422524791ebf3e7c261233f482c4c5758f5c37ddae2790fc13b3ec07fa51",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:44.925Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "has-end-turn",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=home&qaPlayer=NPC003"
+    },
+    {
+      "id": "assembly",
+      "screen": "assembly",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/assembly-desktop-1440x900.png",
+      "sha256": "d8d96b323a78cf229b1855bf717e5492223adb83a9e4a5ea1bc681abf9efb886",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:46.478Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:assembly",
+        "assembly-content",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=assembly&qaPlayer=NPC003"
+    },
+    {
+      "id": "assembly",
+      "screen": "assembly",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/command-navy/assembly-tabletPortrait-834x1194.png",
+      "sha256": "332350c2eea6d0854bd8e61ac022a11d43b9604cbcd1cfaf153880843e8a6498",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:47.915Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:assembly",
+        "assembly-content",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=assembly&qaPlayer=NPC003"
+    },
+    {
+      "id": "assembly",
+      "screen": "assembly",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/command-navy/assembly-tabletLandscape-1024x768.png",
+      "sha256": "4b5bee92ec8e14cd54297545acb7b78729c02e1e81a5cbda37baf3d1994cf230",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:49.441Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:assembly",
+        "assembly-content",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=assembly&qaPlayer=NPC003"
+    },
+    {
+      "id": "assembly",
+      "screen": "assembly",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "phone",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "docs/qa/final-redesign/command-navy/assembly-phone-390x844.png",
+      "sha256": "80ae485eb05647aefdf04187039a8191aed9a7b733a542e6e2d01b8ace4b81ec",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:50.839Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:assembly",
+        "assembly-content",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=assembly&qaPlayer=NPC003"
+    },
+    {
+      "id": "party",
+      "screen": "party",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/party-desktop-1440x900.png",
+      "sha256": "86426a08db8053b90c007d73331c1bf2ab8173207b22f84e7236575cc6f4439e",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:52.491Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:party",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=party&qaPlayer=NPC003"
+    },
+    {
+      "id": "party",
+      "screen": "party",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/command-navy/party-tabletPortrait-834x1194.png",
+      "sha256": "fd885bf68f7440256a7fb2ed29f5127c5e9825beebbcf2991b2bf58fddc527dc",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:54.218Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:party",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=party&qaPlayer=NPC003"
+    },
+    {
+      "id": "party",
+      "screen": "party",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/command-navy/party-tabletLandscape-1024x768.png",
+      "sha256": "aea4e257519a6c352259aabb83fe6cf893541a63fe2199683e51532766915276",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:55.938Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:party",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=party&qaPlayer=NPC003"
+    },
+    {
+      "id": "executive",
+      "screen": "executive",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/executive-desktop-1440x900.png",
+      "sha256": "3ddb0362251d248fa31afce58da2b9360ff5e6b7c4cbe47bfa0fc36e9445e3f7",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:57.585Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:executive",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=executive&qaPlayer=NPC003"
+    },
+    {
+      "id": "executive",
+      "screen": "executive",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/command-navy/executive-tabletPortrait-834x1194.png",
+      "sha256": "3b9b075d1a90fbfdd1227cca46661a3fd6f74d53c1f576ee9ca04eea8b503078",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:39:59.050Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:executive",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=executive&qaPlayer=NPC003"
+    },
+    {
+      "id": "executive",
+      "screen": "executive",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/command-navy/executive-tabletLandscape-1024x768.png",
+      "sha256": "76f6da2c74b218f289ce43ee51f1c5f3d5672b9a6d3c9070b1bf8af9e0276150",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:00.527Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:executive",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=executive&qaPlayer=NPC003"
+    },
+    {
+      "id": "courts",
+      "screen": "courts",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/courts-desktop-1440x900.png",
+      "sha256": "3e50baba89c928f86925655b160fd11a6fb43e02e624a3fd450ed49925f556d9",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:02.065Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:courts",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=courts&qaPlayer=NPC003"
+    },
+    {
+      "id": "courts",
+      "screen": "courts",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/command-navy/courts-tabletPortrait-834x1194.png",
+      "sha256": "b60ad951a7e543945e8e303d947dc350642fd4508336f410d407074da2b81733",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:03.720Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:courts",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=courts&qaPlayer=NPC003"
+    },
+    {
+      "id": "courts",
+      "screen": "courts",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/command-navy/courts-tabletLandscape-1024x768.png",
+      "sha256": "b043ee88511b9f994eee969813f92dd64603aa3033bbef45baf7a37f228af18c",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:05.124Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:courts",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=courts&qaPlayer=NPC003"
+    },
+    {
+      "id": "elections",
+      "screen": "elections",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/elections-desktop-1440x900.png",
+      "sha256": "dcf976c9278aade445feae73fbd45977cb95f00798658aa4643803d2025b24f8",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:06.691Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:elections",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=elections&qaPlayer=NPC003"
+    },
+    {
+      "id": "elections",
+      "screen": "elections",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/command-navy/elections-tabletPortrait-834x1194.png",
+      "sha256": "a8570da25490020e4b31a42454915f6c17f02e1dc433cfdde9da5a8c5a9e2ba3",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:08.220Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:elections",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=elections&qaPlayer=NPC003"
+    },
+    {
+      "id": "elections",
+      "screen": "elections",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/command-navy/elections-tabletLandscape-1024x768.png",
+      "sha256": "3f9a69408a3aa7b376452e77235f3a946032250e311a69146831428990ea8c15",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:09.648Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:elections",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=elections&qaPlayer=NPC003"
+    },
+    {
+      "id": "campaign",
+      "screen": "campaign",
+      "fixture": "active-campaign",
+      "player": "NPC001",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/campaign-desktop-1440x900.png",
+      "sha256": "e6f2234ae01794173b25e5c809847641032dd2608768e601db68d153b3c43834",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:11.210Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:campaign",
+        "no-page-overflow",
+        "fixture:active-campaign",
+        "player:NPC001",
+        "ready-player:NPC001"
+      ],
+      "qaUrl": "/?qaFixture=active-campaign&qaScreen=campaign&qaPlayer=NPC001"
+    },
+    {
+      "id": "campaign",
+      "screen": "campaign",
+      "fixture": "active-campaign",
+      "player": "NPC001",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/command-navy/campaign-tabletPortrait-834x1194.png",
+      "sha256": "caebdf34509df30a013675ad6a0fdd7083227ea7ce59e1102e2d2fb6407daafc",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:12.866Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:campaign",
+        "no-page-overflow",
+        "fixture:active-campaign",
+        "player:NPC001",
+        "ready-player:NPC001"
+      ],
+      "qaUrl": "/?qaFixture=active-campaign&qaScreen=campaign&qaPlayer=NPC001"
+    },
+    {
+      "id": "foreign",
+      "screen": "foreign",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/foreign-desktop-1440x900.png",
+      "sha256": "a2613a992e48290f0d1e608ddc04b85b6e53be959a164a0a932cb1bbdd320786",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:14.385Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:foreign",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=foreign&qaPlayer=NPC003"
+    },
+    {
+      "id": "foreign",
+      "screen": "foreign",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/command-navy/foreign-tabletPortrait-834x1194.png",
+      "sha256": "31498e953892c8306728ceb68b08d8c6b4fbb6c902863dabdf6c2982756a1e3b",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:15.877Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:foreign",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=foreign&qaPlayer=NPC003"
+    },
+    {
+      "id": "news",
+      "screen": "news",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/news-desktop-1440x900.png",
+      "sha256": "aadd65445a51cd15916b77efd32f723b3041933ba7bf6e86ee504f8a9efdad5a",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:17.305Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:news",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=news&qaPlayer=NPC003"
+    },
+    {
+      "id": "archive",
+      "screen": "archive",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/archive-desktop-1440x900.png",
+      "sha256": "b3171fc01f9b875554c24dd3987ba16c342dc24c5e4939e2e36b0b68ec6f2a45",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:18.770Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:archive",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=archive&qaPlayer=NPC003"
+    },
+    {
+      "id": "organizations",
+      "screen": "organizations",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/organizations-desktop-1440x900.png",
+      "sha256": "a94a2b43c7d602e8ae682ad40a0c9e61be1a5045fa423391b0a88c38cbde9540",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:20.186Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:organizations",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=organizations&qaPlayer=NPC003"
+    },
+    {
+      "id": "terena",
+      "screen": "terena",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/terena-desktop-1440x900.png",
+      "sha256": "6b960858dfe0cf38802a9c994eed05a0553a63eeb0f4296c95277bc8ae8ca5f5",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:21.618Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:terena",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=terena&qaPlayer=NPC003"
+    },
+    {
+      "id": "terena",
+      "screen": "terena",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/command-navy/terena-tabletLandscape-1024x768.png",
+      "sha256": "416f459e83856900b1ca5de83d152c5238d5a878c03bf16104c48845c0bacac4",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:22.987Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:terena",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=terena&qaPlayer=NPC003"
+    },
+    {
+      "id": "economy",
+      "screen": "economy",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/economy-desktop-1440x900.png",
+      "sha256": "515b0ed9fb0dc48a3026d5a90a3990bef10c6767f9e0980d7432c5fe4af8310f",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:24.466Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:economy",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=economy&qaPlayer=NPC003"
+    },
+    {
+      "id": "settings",
+      "screen": "settings",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/settings-desktop-1440x900.png",
+      "sha256": "a8a675ba6e5e24ea663ec9b335b88985cc15d62c86df428adb33187762c1bcf6",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:25.822Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:settings",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=settings&qaPlayer=NPC003"
+    },
+    {
+      "id": "settings",
+      "screen": "settings",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "phone",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "docs/qa/final-redesign/command-navy/settings-phone-390x844.png",
+      "sha256": "46c3c11b5bdbed10721f197935e43f97cfd609277b0e0f4ed086a2057bbd7bb2",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:27.187Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:settings",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=settings&qaPlayer=NPC003"
+    },
+    {
+      "id": "electionNight",
+      "screen": "electionNight",
+      "fixture": "election-night-partial",
+      "player": "NPC001",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/command-navy/electionNight-desktop-1440x900.png",
+      "sha256": "907bfc1bcb9df8d4ab97f7ac1206b904d6bcc6cdced45415c45b0bcd5a341c78",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:40:28.891Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "no-page-overflow",
+        "fixture:election-night-partial",
+        "player:NPC001",
+        "ready-player:NPC001"
+      ],
+      "qaUrl": "/?qaFixture=election-night-partial&qaScreen=electionNight&qaPlayer=NPC001"
+    }
+  ],
+  "unexpectedDuplicates": [],
+  "status": "OK"
+}

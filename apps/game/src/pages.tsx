@@ -64,6 +64,7 @@ import {
 import { decisionDisplayLabel, interruptDisplay } from "./presentation/display.js";
 import { nationalPublicEconomy, regionalPublicEconomy } from "./presentation/economy.js";
 import { EntityLink } from "./ui/entityLink.js";
+import { PoliticianPortrait } from "./ui/portrait.js";
 import {
   ActivityFeedItem,
   BriefStrip,
@@ -382,422 +383,238 @@ function Home(props: PageProps) {
     </>
   );
 
+  const agendaClipboardItems = [
+    ...decisions.slice(0, 4).map((d) => ({
+      id: d.key,
+      label: decisionDisplayLabel(d, interrupt),
+      meta: "Action required",
+      done: false,
+    })),
+    ...upcoming.slice(0, 3).map((el) => ({
+      id: el.id,
+      label: electionDisplayName(el.id),
+      meta: el.date,
+      done: false,
+    })),
+    ...(agendaActive.slice(0, 2).map((i) => ({
+      id: i.id,
+      label: i.title.replace(/^[^:]+:\s*/, ""),
+      meta: "Government agenda",
+      done: false,
+    })) || []),
+  ];
+
   return (
-    <div className="home-v5 home-desk home-v2 home-final" data-tutorial="home-desk">
-      <WorkLayout
-        header={
-          <>
-            <CommandHeader
-              kicker="Home"
-              title={briefTitle}
-              subtitle={`${props.snap.currentDate} · ${standingLabel} standing`}
-              status={<BriefStrip items={briefItems} aria-label="Office status" />}
-              actions={primaryActions}
-              data-qa="home-command-header"
-            />
-            <EntityIdentityBanner
-              name={playerName}
-              office={props.offices[0] ?? "Private citizen"}
-              party={partyLabel}
-              {...(partyTint ? { color: partyTint } : {})}
-              {...(figure?.home || runtime?.homeProvinceId
-                ? {
-                    meta: `Home · ${
-                      figure?.home ??
-                      props.catalog.places.get(runtime?.homeProvinceId ?? "")?.name ??
-                      "—"
-                    }`,
-                  }
-                : {})}
-              actions={
-                <button type="button" className="btn ghost btn-sm" onClick={() => go("career")}>
-                  Career →
-                </button>
-              }
-            />
-          </>
-        }
-        main={
-          <>
-            <section className="home-section">
-              <ObjectLead
-                kicker="Pending"
-                title="Decisions before you"
-                meta="Actions that block progress or demand a vote"
-              />
+    <div
+      className="home-v5 home-desk home-v2 home-final home-diegetic"
+      data-tutorial="home-desk"
+      data-qa="home-command-header"
+    >
+      <div className="diegetic-home-stage">
+        <div className="diegetic-home-mast">
+          <div>
+            <span className="kicker">{briefTitle}</span>
+            <h2 className="diegetic-home-title">{playerName}</h2>
+            <p className="muted">
+              {props.offices[0] ?? "Private citizen"} · {partyLabel} · {standingLabel} standing ·{" "}
+              {props.snap.currentDate}
+            </p>
+          </div>
+          <div className="diegetic-home-actions row">{primaryActions}</div>
+        </div>
+
+        <div className="diegetic-home-grid">
+          <aside className="hud-panel urgent-feed" aria-label="Urgent developments">
+            <header className="hud-panel-head burgundy">
+              <span className="kicker">Urgent developments</span>
+              <button type="button" className="btn quiet btn-sm" onClick={() => go("news")}>
+                News
+              </button>
+            </header>
+            <div className="hud-panel-body">
               {interrupt ? (
-                <div className="briefing-urgent alert">
+                <article className="urgent-item">
                   <strong>Urgent</strong>
                   <p>{interruptDisplay(interrupt)}</p>
-                </div>
-              ) : null}
-              {decisions.length > 0 ? (
-                <div className="home-action-list">
-                  {decisions.slice(0, 8).map((d) => (
-                    <div key={d.key} className="decision-row">
-                      <span>{decisionDisplayLabel(d, interrupt)}</span>
-                      <StatusBadge tone="warn">Action</StatusBadge>
-                    </div>
-                  ))}
-                  {decisions.length > 8 ? (
-                    <p className="muted">{decisions.length - 8} more in Attention.</p>
-                  ) : null}
-                </div>
+                </article>
               ) : null}
               {terenaPublicCrisis ? (
-                <div className="briefing-urgent alert">
+                <article className="urgent-item">
                   <strong>International crisis</strong>
                   <p>
-                    Terena is involved ({crisisStageLabel(terenaPublicCrisis.stage)} ·{" "}
+                    {crisisStageLabel(terenaPublicCrisis.stage)} ·{" "}
                     {publicSeverityLabel(terenaPublicCrisis.intensity, terenaPublicCrisis.stage)}
-                    ). See Foreign Affairs.
                   </p>
-                  <button
-                    type="button"
-                    className="btn secondary btn-sm"
-                    onClick={() => go("foreign")}
-                  >
-                    Open Foreign Affairs →
+                  <button type="button" className="btn secondary btn-sm" onClick={() => go("foreign")}>
+                    Foreign Affairs →
                   </button>
-                </div>
+                </article>
+              ) : null}
+              {lead ? (
+                <article className="urgent-item">
+                  <strong>{eventDisplay(props.catalog, props.world, props.snap, lead)}</strong>
+                  <p className="muted">{lead.date}</p>
+                </article>
+              ) : null}
+              {stories.slice(0, 3).map((s) => (
+                <article key={s.id} className="urgent-item">
+                  <strong>
+                    {s.headlineKey === "Political developments" ||
+                    s.headlineKey === "Political storm in Valen"
+                      ? mediaHeadlineForEvent(s.factEventType, s.framing)
+                      : s.headlineKey}
+                  </strong>
+                  <p className="muted">
+                    {props.world.mediaOutlets[s.outletId]?.name ?? "Press"} · {s.date}
+                  </p>
+                </article>
+              ))}
+              {!interrupt && !terenaPublicCrisis && !lead && stories.length === 0 ? (
+                <p className="muted">No urgent public developments this turn.</p>
               ) : null}
               {terenaLatentTension && !terenaPublicCrisis ? (
-                <div className="briefing-note alert">
+                <article className="urgent-item quiet">
                   <strong>Strategic tension</strong>
-                  <p>
-                    Background tension persists (
-                    {publicSeverityLabel(terenaLatentTension.intensity, terenaLatentTension.stage)}
-                    ).
-                  </p>
-                </div>
-              ) : null}
-              {playerIsPresident && warTrigger ? (
-                <div className="briefing-urgent alert">
-                  <strong>War powers decision required</strong>
-                  <p>Invoke war powers or seek Assembly authorization.</p>
-                  <div className="row">
-                    <button
-                      type="button"
-                      className="btn secondary btn-sm"
-                      onClick={() => go("executive")}
-                    >
-                      Government →
-                    </button>
-                    <button
-                      type="button"
-                      className="btn ghost btn-sm"
-                      onClick={() => go("foreign")}
-                    >
-                      Foreign Affairs →
-                    </button>
-                  </div>
-                </div>
-              ) : null}
-              {!hasActionRequired ? (
-                <div className="home-calm-state">
                   <p className="muted">
-                    Nothing currently requires your immediate action. Review government context and
-                    recent news.
+                    {publicSeverityLabel(terenaLatentTension.intensity, terenaLatentTension.stage)}
                   </p>
-                </div>
+                </article>
               ) : null}
-            </section>
+            </div>
+          </aside>
 
-            <section className="home-section">
-              <ObjectLead
-                kicker="Institutions"
-                title="Government and Party"
-                meta="Coalition, agenda, and political machine"
-                trailing={
-                  <div className="row">
-                    <button
-                      type="button"
-                      className="btn secondary btn-sm"
-                      onClick={() => go("executive")}
-                    >
-                      Government →
-                    </button>
-                    <button type="button" className="btn ghost btn-sm" onClick={() => go("party")}>
-                      Party →
-                    </button>
-                  </div>
-                }
-              />
-              <dl className="dossier-facts compact home-institution-facts">
-                {agendaActive.length ? (
-                  <div>
-                    <dt>Agenda</dt>
-                    <dd>
-                      {agendaActive.map((i) => i.title.replace(/^[^:]+:\s*/, "")).join(" · ")}
-                    </dd>
-                  </div>
-                ) : governing?.fiscal?.lastUpdated ? (
-                  <div>
-                    <dt>Fiscal</dt>
-                    <dd>
-                      FY{governing.fiscal.fiscalYear} · bal {governing.fiscal.balance.toFixed(0)} ·
-                      debt {governing.fiscal.debt.toFixed(0)}
-                    </dd>
-                  </div>
-                ) : (
-                  <div>
-                    <dt>Government</dt>
-                    <dd className="muted">No active agenda items this turn</dd>
-                  </div>
-                )}
-                {coalition ? (
-                  <div>
-                    <dt>Coalition</dt>
-                    <dd>
-                      {coalition.partyIds
-                        .map((id) => partyDisplayName(props.world, id, props.snap))
-                        .join(" · ")}
-                    </dd>
-                  </div>
-                ) : (
-                  <div>
-                    <dt>Party</dt>
-                    <dd>{partyLabel}</dd>
-                  </div>
-                )}
-                {openLeadership.length > 0 ? (
-                  <div>
-                    <dt>Leadership contests</dt>
-                    <dd>
-                      {openLeadership
-                        .slice(0, 2)
-                        .map((c) => partyDisplayName(props.world, c.partyId, props.snap))
-                        .join(", ")}
-                    </dd>
-                  </div>
-                ) : null}
-                {openSeats.length > 0 ? (
-                  <div>
-                    <dt>Open seats</dt>
-                    <dd>{openSeats.length} contested or recruiting</dd>
-                  </div>
-                ) : null}
-                <div>
-                  <dt>Economy</dt>
-                  <dd>
-                    {governorPublicEconomy?.summary ??
-                      `${publicEconomy.growth.toFixed(1)}% annual output growth · ${publicEconomy.confidenceTrend.toLowerCase()} confidence`}
-                  </dd>
-                </div>
-              </dl>
-            </section>
-
-            {props.campaign ? (
-              <section className="home-section">
-                <ObjectLead
-                  kicker="Campaign"
-                  title={campaignTypeLabel(props.campaign.type)}
-                  meta={
-                    props.campaign.electionId
-                      ? electionDisplayName(props.campaign.electionId)
-                      : "Active campaign"
-                  }
-                  trailing={
-                    <button
-                      type="button"
-                      className="btn secondary btn-sm"
-                      onClick={() => go("campaign")}
-                    >
-                      Campaign HQ →
-                    </button>
-                  }
-                />
-                <BriefStrip
-                  aria-label="Campaign status"
-                  items={[
-                    {
-                      label: "Actions left",
-                      value: props.campaign.actionPointsRemaining,
-                    },
-                    {
-                      label: "Cash",
-                      value: Math.round(props.campaign.cashOnHand).toLocaleString(),
-                    },
-                    { label: "Standing", value: standingLabel },
-                  ]}
-                />
-              </section>
-            ) : null}
-
-            <section className="home-section">
-              <ObjectLead
-                kicker="Record"
-                title="Recent major news"
-                meta="Public developments this turn"
-                trailing={
-                  <button type="button" className="btn ghost btn-sm" onClick={() => go("news")}>
-                    News desk →
-                  </button>
-                }
-              />
-              <div className="lead-block">
-                {lead ? (
-                  <LeadStory
-                    kicker="Lead story"
-                    headline={eventDisplay(props.catalog, props.world, props.snap, lead)}
-                    date={lead.date}
-                  />
-                ) : (
-                  <EmptyState>No major developments this month.</EmptyState>
-                )}
-              </div>
-              {feed.length > 0 ? (
-                <div className="home-change-feed">
-                  {feed.map((e) => (
-                    <ActivityFeedItem
-                      key={e.id}
-                      date={e.date}
-                      text={eventDisplay(props.catalog, props.world, props.snap, e)}
-                    />
-                  ))}
-                </div>
-              ) : null}
-              {stories.length > 0 ? (
-                <div className="home-press-brief">
-                  {stories.map((s) => (
-                    <NewsItem
-                      key={s.id}
-                      headline={
-                        s.headlineKey === "Political developments" ||
-                        s.headlineKey === "Political storm in Valen"
-                          ? mediaHeadlineForEvent(s.factEventType, s.framing)
-                          : s.headlineKey
-                      }
-                      outlet={props.world.mediaOutlets[s.outletId]?.name ?? "Press"}
-                      date={s.date}
-                      category={s.category}
-                    />
-                  ))}
-                </div>
-              ) : null}
-            </section>
-
-            <section className="home-section">
-              <SectionDivider title="What is next" hint="Calendar and near-term political work" />
-              {upcoming.length === 0 ? (
-                <EmptyState>No pending elections on the near calendar.</EmptyState>
+          <section className="parchment-clipboard" aria-label="Personal agenda">
+            <div className="clipboard-clip" aria-hidden />
+            <header>
+              <span className="kicker">Personal agenda</span>
+              <h3>Today</h3>
+            </header>
+            <ul className="agenda-list">
+              {agendaClipboardItems.length === 0 ? (
+                <li className="agenda-empty">Nothing queued — review the chamber or Party.</li>
               ) : (
-                upcoming.map((el) => (
-                  <div key={el.id} className="decision-row">
+                agendaClipboardItems.map((item) => (
+                  <li key={item.id}>
+                    <span className={`agenda-check${item.done ? " done" : ""}`} aria-hidden />
                     <div>
-                      <strong>{electionDisplayName(el.id)}</strong>
-                      <div className="muted">{el.date}</div>
+                      <strong>{item.label}</strong>
+                      <small>{item.meta}</small>
                     </div>
-                  </div>
+                  </li>
                 ))
               )}
-              {upcoming.length > 0 ? (
-                <button
-                  type="button"
-                  className="btn secondary btn-sm"
-                  onClick={() => go("elections")}
-                >
-                  Elections calendar →
-                </button>
-              ) : null}
-              {playerIsMp && constituencyPressures.length ? (
-                <div className="home-constituency-brief">
-                  <p className="muted">Constituency pressures shaping local politics:</p>
-                  {constituencyPressures.slice(0, 3).map((pressure) => (
-                    <EntityRow
-                      key={pressure.kind}
-                      title={pressure.label}
-                      meta={pressure.detail}
-                      status={
-                        <StatusBadge tone={pressure.level === "urgent" ? "warn" : "idle"}>
-                          {pressure.level === "urgent"
-                            ? "Urgent"
-                            : pressure.level === "important"
-                              ? "Important"
-                              : "Watch"}
-                        </StatusBadge>
-                      }
-                    />
-                  ))}
-                </div>
-              ) : null}
-            </section>
-          </>
-        }
-        rail={
-          <>
-            <section className="home-rail-block">
-              <SectionDivider title="Your position" />
-              <dl className="dossier-facts compact home-position-facts">
-                <div>
-                  <dt>Office</dt>
-                  <dd>{props.offices[0] ?? "Private citizen"}</dd>
-                </div>
-                <div>
-                  <dt>Party</dt>
-                  <dd>{partyLabel}</dd>
-                </div>
-                <div>
-                  <dt>Standing</dt>
-                  <dd>{standingLabel}</dd>
-                </div>
-                {figure?.home || runtime?.homeProvinceId ? (
-                  <div>
-                    <dt>Home</dt>
-                    <dd>
-                      {figure?.home ??
-                        props.catalog.places.get(runtime?.homeProvinceId ?? "")?.name ??
-                        "—"}
-                    </dd>
-                  </div>
-                ) : null}
-              </dl>
-              {standingContext.length ? (
-                <div className="home-standing-context">
-                  <p className="muted">Recent public context for standing:</p>
-                  {standingContext.map((event) => (
-                    <ActivityFeedItem
-                      key={event.id}
-                      date={event.date}
-                      text={eventDisplay(props.catalog, props.world, props.snap, event)}
-                    />
-                  ))}
-                </div>
-              ) : null}
-            </section>
+            </ul>
+            <header className="agenda-upcoming-head">
+              <h3>Status</h3>
+            </header>
+            <BriefStrip items={briefItems} aria-label="Office status" />
+            {!hasActionRequired ? (
+              <p className="muted agenda-calm">No blocking decisions. You may End Turn when ready.</p>
+            ) : null}
+          </section>
 
-            <section className="home-rail-block">
-              <SectionDivider title="Shortcuts" />
-              <div className="home-context-links row">
-                <button
-                  type="button"
-                  className="btn secondary btn-sm"
-                  onClick={() => go("executive")}
-                >
-                  Government →
-                </button>
-                <button type="button" className="btn ghost btn-sm" onClick={() => go("party")}>
-                  Party →
-                </button>
-                <button type="button" className="btn ghost btn-sm" onClick={() => go("assembly")}>
-                  Assembly →
-                </button>
-                {props.campaign ? (
-                  <button type="button" className="btn ghost btn-sm" onClick={() => go("campaign")}>
-                    Campaign →
-                  </button>
-                ) : null}
+          <aside className="hud-panel home-context-panel" aria-label="Government context">
+            <header className="hud-panel-head">
+              <span className="kicker">Institutions</span>
+            </header>
+            <dl className="dossier-facts compact">
+              <div>
+                <dt>Party</dt>
+                <dd>{partyLabel}</dd>
               </div>
-              {polls[0] ? (
-                <p className="muted">
-                  Latest poll {polls[0].publicationDate}:{" "}
-                  {pollShareLine(props.catalog, props.world, props.snap, polls[0].firstPreference)}
-                </p>
+              {coalition ? (
+                <div>
+                  <dt>Coalition</dt>
+                  <dd>
+                    {coalition.partyIds
+                      .map((id) => partyDisplayName(props.world, id, props.snap))
+                      .join(" · ")}
+                  </dd>
+                </div>
               ) : null}
-            </section>
-          </>
-        }
-      />
+              <div>
+                <dt>Economy</dt>
+                <dd>
+                  {governorPublicEconomy?.summary ??
+                    `${publicEconomy.growth.toFixed(1)}% growth · ${publicEconomy.confidenceTrend.toLowerCase()} confidence`}
+                </dd>
+              </div>
+              {openLeadership.length > 0 ? (
+                <div>
+                  <dt>Leadership</dt>
+                  <dd>
+                    {openLeadership
+                      .slice(0, 2)
+                      .map((c) => partyDisplayName(props.world, c.partyId, props.snap))
+                      .join(", ")}
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+            <div className="row wrap">
+              <button type="button" className="btn secondary btn-sm" onClick={() => go("executive")}>
+                Government
+              </button>
+              <button type="button" className="btn ghost btn-sm" onClick={() => go("party")}>
+                Party
+              </button>
+              <button type="button" className="btn ghost btn-sm" onClick={() => go("assembly")}>
+                Assembly
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <div className="diegetic-home-footer">
+          <div className="identity-card-plaque">
+            <PoliticianPortrait
+              politicianId={playerId}
+              world={props.world}
+              snap={props.snap}
+              size={72}
+              label={playerName}
+              campaignActive={Boolean(props.campaign)}
+            />
+            <div>
+              <strong>{playerName}</strong>
+              <small>
+                {(props.offices[0] ?? "Private citizen").toUpperCase()}
+                {figure?.home || runtime?.homeProvinceId
+                  ? ` · ${(
+                      figure?.home ??
+                      props.catalog.places.get(runtime?.homeProvinceId ?? "")?.name ??
+                      ""
+                    ).toUpperCase()}`
+                  : ""}
+              </small>
+            </div>
+          </div>
+          <nav className="diegetic-action-bar" aria-label="Desk actions">
+            <button type="button" onClick={() => go("office")}>
+              <span aria-hidden>◇</span> Review dossier
+            </button>
+            <button type="button" onClick={() => go("assembly")}>
+              <span aria-hidden>▣</span> Meet chamber
+            </button>
+            <button type="button" onClick={() => go("news")}>
+              <span aria-hidden>▤</span> Issue statement
+            </button>
+            <button type="button" onClick={() => go(props.campaign ? "campaign" : "elections")}>
+              <span aria-hidden>⚑</span> {props.campaign ? "Campaign" : "Travel"}
+            </button>
+          </nav>
+          {partyTint ? (
+            <div className="newsprint-chip" style={{ borderColor: partyTint }}>
+              <span className="kicker">The Terena Herald</span>
+              <strong>
+                {lead
+                  ? eventDisplay(props.catalog, props.world, props.snap, lead)
+                  : `${partyLabel} watches the week ahead`}
+              </strong>
+            </div>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }

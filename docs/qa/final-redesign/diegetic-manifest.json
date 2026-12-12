@@ -1,0 +1,843 @@
+{
+  "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+  "capturedAt": "2026-12-11T23:56:40.123Z",
+  "outDir": "docs/qa/final-redesign/diegetic",
+  "entryCount": 33,
+  "entries": [
+    {
+      "id": "home",
+      "screen": "home",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/home-desktop-1440x900.png",
+      "sha256": "d3baccc97cbdc7ebd2f6d117540a99f66f8e6223ff295a0b8409a411fd4ea0e2",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:55:48.303Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "has-end-turn",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=home&qaPlayer=NPC003"
+    },
+    {
+      "id": "home",
+      "screen": "home",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/diegetic/home-tabletPortrait-834x1194.png",
+      "sha256": "cc9f4f25f8385e629402fe93adaa490e8532e5c5d895cd5a7e2f10bb7374765e",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:55:50.076Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "has-end-turn",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=home&qaPlayer=NPC003"
+    },
+    {
+      "id": "home",
+      "screen": "home",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/diegetic/home-tabletLandscape-1024x768.png",
+      "sha256": "2a0ca991e9ab71d5fd1eaf321be5e7f0d985b198319eb7cfcb3fdb6cc85bce1e",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:55:51.716Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "has-end-turn",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=home&qaPlayer=NPC003"
+    },
+    {
+      "id": "home",
+      "screen": "home",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "phone",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "docs/qa/final-redesign/diegetic/home-phone-390x844.png",
+      "sha256": "493986e8c213a43919440dbd1a7b23f95c052c76fb3654a5d7c596c28dd16ce5",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:55:53.215Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "has-end-turn",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=home&qaPlayer=NPC003"
+    },
+    {
+      "id": "assembly",
+      "screen": "assembly",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/assembly-desktop-1440x900.png",
+      "sha256": "e542b87d054a12599aa048fef947e09e7d486403d0e9324cbea07c0d2f972433",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:55:54.859Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:assembly",
+        "assembly-content",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=assembly&qaPlayer=NPC003"
+    },
+    {
+      "id": "assembly",
+      "screen": "assembly",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/diegetic/assembly-tabletPortrait-834x1194.png",
+      "sha256": "13e9caabc831b9622502fb1bd99fafe1cb2fd86d46d22fedcb954bc2ab28fb99",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:55:56.398Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:assembly",
+        "assembly-content",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=assembly&qaPlayer=NPC003"
+    },
+    {
+      "id": "assembly",
+      "screen": "assembly",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/diegetic/assembly-tabletLandscape-1024x768.png",
+      "sha256": "046f5cf0501a40e0acd58c454f1ea68a14ee15b94f90369f7f08fc4a64bcb8ae",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:55:57.891Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:assembly",
+        "assembly-content",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=assembly&qaPlayer=NPC003"
+    },
+    {
+      "id": "assembly",
+      "screen": "assembly",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "phone",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "docs/qa/final-redesign/diegetic/assembly-phone-390x844.png",
+      "sha256": "c7e39054ff1c0316e7eca4ae070b1184f9f8326f803651861fe11fe254ebe1eb",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:55:59.376Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:assembly",
+        "assembly-content",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=assembly&qaPlayer=NPC003"
+    },
+    {
+      "id": "party",
+      "screen": "party",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/party-desktop-1440x900.png",
+      "sha256": "768336c29cb205c8d63d470e1a9d6442ea952dec2f2d19b4e70ae13811c16989",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:01.216Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:party",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=party&qaPlayer=NPC003"
+    },
+    {
+      "id": "party",
+      "screen": "party",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/diegetic/party-tabletPortrait-834x1194.png",
+      "sha256": "82df7600b5f6bfba1939fb7a4802291027407326656574b18029d07fe3f731e7",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:03.181Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:party",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=party&qaPlayer=NPC003"
+    },
+    {
+      "id": "party",
+      "screen": "party",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/diegetic/party-tabletLandscape-1024x768.png",
+      "sha256": "18d4b12cc744821d598559552e792f457488326ee328af48c4a601a7ccfa69fe",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:05.105Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:party",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=party&qaPlayer=NPC003"
+    },
+    {
+      "id": "executive",
+      "screen": "executive",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/executive-desktop-1440x900.png",
+      "sha256": "3f538c630bd3bd37326f4c9115be20cd62a7a87e43ff7d3b51b2f0a5ea013c28",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:06.737Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:executive",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=executive&qaPlayer=NPC003"
+    },
+    {
+      "id": "executive",
+      "screen": "executive",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/diegetic/executive-tabletPortrait-834x1194.png",
+      "sha256": "912df2bd84222fb89f4fef5d0dd0ffe1840f78c785c68d7a4c0290cfc5849d09",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:08.306Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:executive",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=executive&qaPlayer=NPC003"
+    },
+    {
+      "id": "executive",
+      "screen": "executive",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/diegetic/executive-tabletLandscape-1024x768.png",
+      "sha256": "326d14c904ed0f5e4ef19048cc0117d5a2745daa2301b6d13286adad0d723cce",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:09.804Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:executive",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=executive&qaPlayer=NPC003"
+    },
+    {
+      "id": "courts",
+      "screen": "courts",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/courts-desktop-1440x900.png",
+      "sha256": "eca1b45cead18d2d643ab47289cbed98ff148ce7da8baca223394ffbd16028bf",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:11.408Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:courts",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=courts&qaPlayer=NPC003"
+    },
+    {
+      "id": "courts",
+      "screen": "courts",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/diegetic/courts-tabletPortrait-834x1194.png",
+      "sha256": "6d3906567149b2eaef932614184949f0fd09d999be37ceab6d19640d04ba2937",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:12.891Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:courts",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=courts&qaPlayer=NPC003"
+    },
+    {
+      "id": "courts",
+      "screen": "courts",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/diegetic/courts-tabletLandscape-1024x768.png",
+      "sha256": "a4c552374422e43d58b2fb53096a0a79c0cfd4e760f11c6b908a0225c2a26167",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:14.369Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:courts",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=courts&qaPlayer=NPC003"
+    },
+    {
+      "id": "elections",
+      "screen": "elections",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/elections-desktop-1440x900.png",
+      "sha256": "b5ede739fd5a5e0e42b8e800297547247b9f75f48b010f85f0236766edda1bbe",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:16.015Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:elections",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=elections&qaPlayer=NPC003"
+    },
+    {
+      "id": "elections",
+      "screen": "elections",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/diegetic/elections-tabletPortrait-834x1194.png",
+      "sha256": "4ab92735b39867192dc1a7c4b9ca204058055b06feb2a0dacf296cd48600e8ed",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:17.689Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:elections",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=elections&qaPlayer=NPC003"
+    },
+    {
+      "id": "elections",
+      "screen": "elections",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/diegetic/elections-tabletLandscape-1024x768.png",
+      "sha256": "f677073a3b82c152c1b80d2e87ecafc4d3854b078d311cfaa58550dbe46cf913",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:19.333Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:elections",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=elections&qaPlayer=NPC003"
+    },
+    {
+      "id": "campaign",
+      "screen": "campaign",
+      "fixture": "active-campaign",
+      "player": "NPC001",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/campaign-desktop-1440x900.png",
+      "sha256": "d2cccd0002031564f4f453066d3d66e87d57d6fbe548d85ae330e08eb374dbec",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:21.107Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:campaign",
+        "no-page-overflow",
+        "fixture:active-campaign",
+        "player:NPC001",
+        "ready-player:NPC001"
+      ],
+      "qaUrl": "/?qaFixture=active-campaign&qaScreen=campaign&qaPlayer=NPC001"
+    },
+    {
+      "id": "campaign",
+      "screen": "campaign",
+      "fixture": "active-campaign",
+      "player": "NPC001",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/diegetic/campaign-tabletPortrait-834x1194.png",
+      "sha256": "db17f3af8a2c0523e5d5dbc6fddd74cc745b15308cbafcd3303a7d635c869628",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:22.801Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:campaign",
+        "no-page-overflow",
+        "fixture:active-campaign",
+        "player:NPC001",
+        "ready-player:NPC001"
+      ],
+      "qaUrl": "/?qaFixture=active-campaign&qaScreen=campaign&qaPlayer=NPC001"
+    },
+    {
+      "id": "foreign",
+      "screen": "foreign",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/foreign-desktop-1440x900.png",
+      "sha256": "a72f5fcd0f34010b916bd53e9a00d3732ddcda3c231698a39354a16cf413f94c",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:24.409Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:foreign",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=foreign&qaPlayer=NPC003"
+    },
+    {
+      "id": "foreign",
+      "screen": "foreign",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletPortrait",
+      "size": {
+        "width": 834,
+        "height": 1194
+      },
+      "path": "docs/qa/final-redesign/diegetic/foreign-tabletPortrait-834x1194.png",
+      "sha256": "2cd5cd78e8db9fa73806963e924cac5453dd4b1f021ab055edbdf268c33cfcda",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:26.008Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:foreign",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=foreign&qaPlayer=NPC003"
+    },
+    {
+      "id": "news",
+      "screen": "news",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/news-desktop-1440x900.png",
+      "sha256": "a442085054a8ad507771f74beb2bcfe4a826b81491aa627a984cf653f1d25332",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:27.528Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:news",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=news&qaPlayer=NPC003"
+    },
+    {
+      "id": "archive",
+      "screen": "archive",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/archive-desktop-1440x900.png",
+      "sha256": "0e9759c65dc003297eb0002d3154fd48a0688ec7279092b87e360c4fe275f572",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:29.098Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:archive",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=archive&qaPlayer=NPC003"
+    },
+    {
+      "id": "organizations",
+      "screen": "organizations",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/organizations-desktop-1440x900.png",
+      "sha256": "2ba4f33603f5d4e335ab4c7496ddce9a121b8d7efecf290e511984d279d7506d",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:30.635Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:organizations",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=organizations&qaPlayer=NPC003"
+    },
+    {
+      "id": "terena",
+      "screen": "terena",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/terena-desktop-1440x900.png",
+      "sha256": "22994b850012842a96f0dc468ddd0b1991ba83cbe5ac8f7bc9120696204c7fd8",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:32.231Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:terena",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=terena&qaPlayer=NPC003"
+    },
+    {
+      "id": "terena",
+      "screen": "terena",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "tabletLandscape",
+      "size": {
+        "width": 1024,
+        "height": 768
+      },
+      "path": "docs/qa/final-redesign/diegetic/terena-tabletLandscape-1024x768.png",
+      "sha256": "c1fb8fa0c3d57e98d64878ad57e76c9da03c1e897f4ad3caac93731b25a61231",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:33.656Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:terena",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=terena&qaPlayer=NPC003"
+    },
+    {
+      "id": "economy",
+      "screen": "economy",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/economy-desktop-1440x900.png",
+      "sha256": "03371b2209bf531c1e732d1d52881e85827b22008c59b0dbff612ef58ca41290",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:35.193Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:economy",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=economy&qaPlayer=NPC003"
+    },
+    {
+      "id": "settings",
+      "screen": "settings",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/settings-desktop-1440x900.png",
+      "sha256": "42bb937e9265fe89fd36a8c1b173d8e0b321dcdd0dd7e48607b1991ca01e5972",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:36.674Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:settings",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=settings&qaPlayer=NPC003"
+    },
+    {
+      "id": "settings",
+      "screen": "settings",
+      "fixture": "institutions",
+      "player": "NPC003",
+      "viewport": "phone",
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "path": "docs/qa/final-redesign/diegetic/settings-phone-390x844.png",
+      "sha256": "dc8e6818a32f6847b4657629c053d3545a1652a64baf5ddedd6fda2f53096f62",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:38.140Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:settings",
+        "no-page-overflow",
+        "fixture:institutions",
+        "player:NPC003",
+        "ready-player:NPC003"
+      ],
+      "qaUrl": "/?qaFixture=institutions&qaScreen=settings&qaPlayer=NPC003"
+    },
+    {
+      "id": "electionNight",
+      "screen": "electionNight",
+      "fixture": "election-night-partial",
+      "player": "NPC001",
+      "viewport": "desktop",
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "path": "docs/qa/final-redesign/diegetic/electionNight-desktop-1440x900.png",
+      "sha256": "c94cbe2d171fb0ddf82f25736a9e8ae7bb487cbaa0fd48a20c5a750c9a7c7f85",
+      "commitSha": "8479666ebdbb0c2f22198d11004aafe41442aec7",
+      "capturedAt": "2026-12-11T23:56:40.055Z",
+      "assertions": [
+        "not-title-screen",
+        "not-blank",
+        "qa-screen:home",
+        "no-page-overflow",
+        "fixture:election-night-partial",
+        "player:NPC001",
+        "ready-player:NPC001"
+      ],
+      "qaUrl": "/?qaFixture=election-night-partial&qaScreen=electionNight&qaPlayer=NPC001"
+    }
+  ],
+  "unexpectedDuplicates": [],
+  "status": "OK"
+}

@@ -6,9 +6,19 @@ import { politicianDisplayName, partyDisplayName, partyColor } from "../presenta
 import type { CategorizedAttention } from "../navigation.js";
 import { notificationLevelLabel, notificationLevelTone } from "../navigation.js";
 import type { EntityLinkKind } from "./entityLink.js";
+import { PoliticianPortrait } from "./portrait.js";
 
 type NavItem = { id: Screen; label: string; icon?: string };
 type NavGroup = { title: string; items: NavItem[] };
+
+/** Compact identity-rail destinations (diegetic refs). */
+export const DIEGETIC_PRIMARY_NAV: NavItem[] = [
+  { id: "assembly", label: "Assembly", icon: "A" },
+  { id: "party", label: "Party", icon: "P" },
+  { id: "executive", label: "Government", icon: "G" },
+  { id: "campaign", label: "Campaign", icon: "C" },
+  { id: "terena", label: "Republic", icon: "R" },
+];
 export type ShellAttentionItem = {
   id: string;
   label: string;
@@ -29,59 +39,59 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     title: "Politics",
     items: [
-      { id: "home", label: "Home", icon: "⌂" },
-      { id: "party", label: "Party", icon: "◆" },
-      { id: "assembly", label: "Assembly", icon: "▣" },
-      { id: "executive", label: "Government", icon: "★" },
+      { id: "home", label: "Home", icon: "H" },
+      { id: "party", label: "Party", icon: "P" },
+      { id: "assembly", label: "Assembly", icon: "A" },
+      { id: "executive", label: "Government", icon: "G" },
     ],
   },
   {
     title: "Elections",
     items: [
-      { id: "elections", label: "Elections", icon: "✓" },
-      { id: "campaign", label: "Campaign", icon: "⚑" },
+      { id: "elections", label: "Elections", icon: "E" },
+      { id: "campaign", label: "Campaign", icon: "C" },
     ],
   },
   {
     title: "Institutions",
     items: [
-      { id: "courts", label: "Law & Constitution", icon: "⚖" },
-      { id: "terena", label: "Provinces", icon: "◎" },
+      { id: "courts", label: "Law & Constitution", icon: "L" },
+      { id: "terena", label: "Provinces", icon: "V" },
     ],
   },
   {
     title: "World",
     items: [
-      { id: "economy", label: "Economy", icon: "↗" },
-      { id: "organizations", label: "Organizations", icon: "◎" },
-      { id: "foreign", label: "Foreign", icon: "🌐" },
-      { id: "situation", label: "Situation Room", icon: "🗺" },
+      { id: "economy", label: "Economy", icon: "$" },
+      { id: "organizations", label: "Organizations", icon: "O" },
+      { id: "foreign", label: "Foreign", icon: "F" },
+      { id: "situation", label: "Situation Room", icon: "S" },
     ],
   },
   {
     title: "Record",
     items: [
-      { id: "news", label: "News", icon: "▤" },
-      { id: "archive", label: "History", icon: "▤" },
+      { id: "news", label: "News", icon: "N" },
+      { id: "archive", label: "History", icon: "Y" },
     ],
   },
   {
     title: "Meta",
     items: [
-      { id: "career", label: "Career", icon: "◉" },
-      { id: "office", label: "Office", icon: "▰" },
-      { id: "settings", label: "Settings", icon: "⚙" },
+      { id: "career", label: "Career", icon: "R" },
+      { id: "office", label: "Office", icon: "I" },
+      { id: "settings", label: "Settings", icon: "=" },
     ],
   },
 ];
 
 /** Primary destinations for tablet/phone bottom rail (More opens the drawer). */
 export const BOTTOM_RAIL: Array<{ id: Screen | "more"; label: string; icon: string }> = [
-  { id: "home", label: "Home", icon: "⌂" },
-  { id: "assembly", label: "Assembly", icon: "▣" },
-  { id: "executive", label: "Government", icon: "★" },
-  { id: "elections", label: "Elections", icon: "✓" },
-  { id: "more", label: "More", icon: "☰" },
+  { id: "home", label: "Home", icon: "H" },
+  { id: "assembly", label: "Assembly", icon: "A" },
+  { id: "executive", label: "Government", icon: "G" },
+  { id: "elections", label: "Elections", icon: "E" },
+  { id: "more", label: "More", icon: "+" },
 ];
 
 const DEFAULT_COLLAPSED_NAV = ["World", "Record", "Meta"];
@@ -180,15 +190,34 @@ export function GameShell(props: {
     (id === "campaign" && props.campaignActive) ||
     (id === "career" && props.roleKind === "private_citizen");
 
+  const inspectorDocked = Boolean(inspectorOpen && props.inspectorFocus);
+  const playerId = props.snap?.playerPoliticianId ?? null;
+  const playerName =
+    props.catalog && playerId
+      ? politicianDisplayName(props.catalog, playerId)
+      : props.playerLine.split("·")[0]?.trim() || "Politician";
+  const playerParty =
+    props.world && props.snap && playerId
+      ? partyDisplayName(
+          props.world,
+          props.snap.politicians[playerId]?.partyId ?? null,
+          props.snap,
+        )
+      : "";
+  const countryName = props.world?.countryName ?? "Republic of Terena";
+  const stageKind = props.screen === "assembly" ? "chamber" : props.screen === "home" ? "office" : "generic";
+
   return (
-    <div className={`shell v5 v7 final${props.busy ? " busy" : ""}`}>
+    <div
+      className={`shell v5 v7 final strategy command-navy diegetic${props.busy ? " busy" : ""}${inspectorDocked ? " inspector-docked" : ""} stage-${stageKind}`}
+    >
       <button
         type="button"
         className="nav-toggle"
         aria-label="Open navigation"
         onClick={() => setNavOpen(true)}
       >
-        ☰
+        Menu
       </button>
       {navOpen ? (
         <button
@@ -199,17 +228,17 @@ export function GameShell(props: {
         />
       ) : null}
       <nav
-        className={`nav v3 v5 v7 final${navOpen ? " open" : ""}`}
+        className={`nav v3 v5 v7 final context-rail identity-rail${navOpen ? " open" : ""}`}
         aria-label="Game navigation"
         data-tutorial="nav-drawer"
       >
-        <div className="nav-brand">
+        <div className="nav-brand diegetic-brand">
           <div className="nav-brand-mark" aria-hidden>
             L
           </div>
           <div>
             <strong>Lorsain</strong>
-            <span className="nav-brand-sub">Political Life of Terena</span>
+            <span className="nav-brand-sub">A Political Life</span>
           </div>
           <button
             type="button"
@@ -219,6 +248,52 @@ export function GameShell(props: {
           >
             ×
           </button>
+        </div>
+        {props.world && props.snap && playerId ? (
+          <button
+            type="button"
+            className="identity-plaque"
+            onClick={() => {
+              props.onNavigate("career");
+              setNavOpen(false);
+            }}
+          >
+            <PoliticianPortrait
+              politicianId={playerId}
+              world={props.world}
+              snap={props.snap}
+              size={132}
+              className="identity-portrait"
+              label={playerName}
+              campaignActive={props.campaignActive}
+            />
+            <div className="identity-plaque-copy">
+              <span className="kicker">{playerParty || "Independent"}</span>
+              <strong>{playerName}</strong>
+              <small>{officeLabel}</small>
+            </div>
+          </button>
+        ) : null}
+        <div className="diegetic-primary-nav" aria-label="Primary destinations">
+          {DIEGETIC_PRIMARY_NAV.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`${props.screen === item.id ? "active" : ""}${contextual(item.id) ? " contextual" : ""}`}
+              onClick={() => {
+                props.onNavigate(item.id);
+                setNavOpen(false);
+              }}
+            >
+              <span className="nav-icon" aria-hidden>
+                {item.icon}
+              </span>
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div className="diegetic-nav-divider">
+          <span>All desks</span>
         </div>
         {NAV_GROUPS.map((group) => {
           const collapsed = collapsedGroups.includes(group.title);
@@ -285,11 +360,15 @@ export function GameShell(props: {
           );
         })}
       </nav>
-      <div className="main">
-        <header className="topbar v3 v7 final">
+      <div className="main stage-column">
+        <header className="topbar v3 v7 final stage-topbar diegetic-topbar">
           <div className="topbar-primary">
+            <div className="topbar-brand-inline">
+              <strong>Lorsain</strong>
+              <span className="muted">{countryName}</span>
+            </div>
             <div className="topbar-date-block">
-              <span className="topbar-kicker">Terena calendar</span>
+              <span className="topbar-kicker">Session</span>
               <strong className="game-date">{props.date}</strong>
             </div>
             <div className="topbar-role-block">
@@ -355,7 +434,6 @@ export function GameShell(props: {
                 onClick={() => {
                   setBriefingOpen((open) => !open);
                   setAttentionOpen(false);
-                  setInspectorOpen(false);
                 }}
               >
                 This turn <b>{props.briefingItems.length}</b>
@@ -373,7 +451,7 @@ export function GameShell(props: {
                 }}
                 title={`Inspect ${props.inspectorFocus.kind}: ${props.inspectorFocus.label}`}
               >
-                ◎ <span className="inspector-label">{props.inspectorFocus.kind}</span>
+                <span className="inspector-label">{props.inspectorFocus.kind}</span>
               </button>
             ) : null}
             {props.busy ? (
@@ -398,7 +476,7 @@ export function GameShell(props: {
                 aria-label="More actions"
                 onClick={() => setUtilOpen((v) => !v)}
               >
-                ⋮
+                ···
               </button>
               {utilOpen ? (
                 <>
@@ -433,7 +511,7 @@ export function GameShell(props: {
             </div>
           </div>
         </header>
-        {attentionOpen || briefingOpen || inspectorOpen || props.monthSummaryOpen ? (
+        {attentionOpen || briefingOpen || props.monthSummaryOpen ? (
           <button
             type="button"
             className="shell-drawer-backdrop"
@@ -441,7 +519,6 @@ export function GameShell(props: {
             onClick={() => {
               setAttentionOpen(false);
               setBriefingOpen(false);
-              setInspectorOpen(false);
               props.onCloseMonthSummary?.();
             }}
           />
@@ -545,35 +622,6 @@ export function GameShell(props: {
                 {item.watched ? <b>Following</b> : null}
               </div>
             ))}
-          </aside>
-        ) : null}
-        {inspectorOpen && props.inspectorFocus && props.world && props.snap && props.catalog ? (
-          <aside className="political-drawer inspector-drawer" aria-label="Entity inspector">
-            <div className="political-drawer-head">
-              <div>
-                <span className="kicker">{props.inspectorFocus.kind}</span>
-                <h2>{props.inspectorFocus.label}</h2>
-              </div>
-              <button type="button" className="btn quiet" onClick={() => setInspectorOpen(false)}>
-                ×
-              </button>
-            </div>
-            <EntityInspectorContent
-              entry={props.inspectorFocus}
-              world={props.world}
-              snap={props.snap}
-              catalog={props.catalog}
-            />
-            <button
-              type="button"
-              className="btn secondary inspector-open-full"
-              onClick={() => {
-                props.onNavigate(props.inspectorFocus!.screen);
-                setInspectorOpen(false);
-              }}
-            >
-              Open full view →
-            </button>
           </aside>
         ) : null}
         {props.monthSummaryOpen && props.briefingItems.length > 0 ? (
@@ -680,7 +728,49 @@ export function GameShell(props: {
             </section>
           </div>
         ) : null}
-        <div className="page">{props.children}</div>
+        <div className="stage-workspace">
+          <div
+            className={`stage-backdrop stage-backdrop-${stageKind}`}
+            aria-hidden
+            style={
+              stageKind === "office"
+                ? { backgroundImage: `url(${import.meta.env.BASE_URL}stages/office.jpg)` }
+                : stageKind === "chamber"
+                  ? { backgroundImage: `url(${import.meta.env.BASE_URL}stages/chamber.jpg)` }
+                  : undefined
+            }
+          />
+          <div className="page stage-page diegetic-page">{props.children}</div>
+          {inspectorOpen && props.inspectorFocus && props.world && props.snap && props.catalog ? (
+            <aside className="inspector-rail political-drawer inspector-drawer" aria-label="Entity inspector">
+              <div className="political-drawer-head">
+                <div>
+                  <span className="kicker">{props.inspectorFocus.kind}</span>
+                  <h2>{props.inspectorFocus.label}</h2>
+                </div>
+                <button type="button" className="btn quiet" onClick={() => setInspectorOpen(false)}>
+                  ×
+                </button>
+              </div>
+              <EntityInspectorContent
+                entry={props.inspectorFocus}
+                world={props.world}
+                snap={props.snap}
+                catalog={props.catalog}
+              />
+              <button
+                type="button"
+                className="btn secondary inspector-open-full"
+                onClick={() => {
+                  props.onNavigate(props.inspectorFocus!.screen);
+                  setInspectorOpen(false);
+                }}
+              >
+                Open full view →
+              </button>
+            </aside>
+          ) : null}
+        </div>
         <nav className="mobile-command-bar bottom-rail final" aria-label="Primary destinations">
           {BOTTOM_RAIL.map((item) => {
             if (item.id === "more") {

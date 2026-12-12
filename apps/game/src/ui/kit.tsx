@@ -7,7 +7,7 @@ export function PageHeader(props: {
   actions?: ReactNode;
 }) {
   return (
-    <header className="page-header final-page-header">
+    <header className="page-header final-page-header stage-masthead">
       <div className="page-header-copy">
         {props.kicker ? <div className="kicker">{props.kicker}</div> : null}
         <h2 className="page-title">{props.title}</h2>
@@ -29,7 +29,7 @@ export function CommandHeader(props: {
 }) {
   return (
     <header
-      className="command-header"
+      className="command-header stage-masthead"
       {...(props["data-qa"] ? { "data-qa": props["data-qa"] } : {})}
     >
       <div className="command-header-identity">

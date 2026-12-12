@@ -1,15 +1,14 @@
 /**
- * Lorsain FINAL UI tokens
+ * Lorsain Diegetic Stage — political life UI tokens
  * Source of truth: docs/design/final-ui-tokens.md
- * Import before styles.css so chrome can consume these variables.
  */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* —— Typography —— */
-  --font-display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --font-ui: "DM Sans", "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Sora", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
   --serif: var(--font-display);
   --display: var(--font-display);
@@ -17,46 +16,73 @@
 
   --type-display-xl: clamp(1.85rem, 2.6vw, 2.35rem);
   --type-display-l: clamp(1.45rem, 2.1vw, 1.85rem);
-  --type-title: 1.25rem;
+  --type-title: 1.2rem;
   --type-body: 1rem;
-  --type-ui: 0.9375rem;
-  --type-caption: 0.8125rem;
-  --type-kicker: 0.6875rem;
+  --type-ui: 0.9rem;
+  --type-caption: 0.78rem;
+  --type-kicker: 0.68rem;
 
-  /* —— Surfaces —— */
-  --bg: #dfe5ed;
-  --bg-deep: #cfd8e4;
-  --surface-paper: #f5f7fa;
-  --surface-raised: #ffffff;
-  --surface-inset: #e8eef4;
-  --surface-accent: #e4f1f5;
-  --surface-nav: #0b2233;
-  --surface-nav-mid: #0f2f45;
-  --surface-topbar: rgba(245, 247, 250, 0.94);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-kicker: 0.1em;
+  --line-height-tight: 1.2;
+  --line-height-body: 1.45;
+
+  /* —— Surfaces (diegetic dark stage) —— */
+  --bg: #0a1018;
+  --bg-deep: #060a10;
+  --surface-canvas: #0a1018;
+  --surface-paper: rgba(16, 24, 36, 0.82);
+  --surface-raised: rgba(24, 34, 48, 0.9);
+  --surface-inset: rgba(8, 14, 22, 0.72);
+  --surface-accent: rgba(40, 28, 22, 0.55);
+  --surface-hover: rgba(201, 178, 122, 0.1);
+  --surface-selected: rgba(201, 178, 122, 0.16);
+  --surface-overlay: rgba(4, 8, 14, 0.55);
+  --surface-nav: rgba(8, 12, 18, 0.92);
+  --surface-nav-mid: rgba(12, 18, 28, 0.94);
+  --surface-topbar: rgba(8, 12, 18, 0.78);
+  --surface-glass: rgba(12, 18, 28, 0.55);
+  --surface-parchment: #e8dcc4;
+  --surface-parchment-ink: #2a2418;
+  --surface-newsprint: #ece6d8;
   --paper: var(--surface-paper);
   --paper-raised: var(--surface-raised);
+  --panel: var(--surface-paper);
+  --panel-2: var(--surface-inset);
 
   /* —— Ink & lines —— */
-  --ink: #121820;
-  --ink-soft: #5a6573;
+  --ink: #f2efe6;
+  --ink-soft: #b7b0a2;
+  --ink-muted: #b7b0a2;
   --muted: var(--ink-soft);
-  --line: #c4ced9;
-  --line-strong: #96a6b8;
-  --line-nav: rgba(255, 255, 255, 0.1);
+  --line: rgba(201, 178, 122, 0.28);
+  --line-strong: rgba(201, 178, 122, 0.48);
+  --line-nav: rgba(242, 239, 230, 0.1);
+  --border-subtle: var(--line);
+  --border-strong: var(--line-strong);
+  --border-focus: var(--focus-ring);
 
-  /* —— Brand & signal —— */
-  --navy: #0f2f45;
-  --navy-soft: #1a445c;
-  --accent: #1f6f8b;
-  --accent-soft: #d7eef4;
-  --signal: #b23b2f;
-  --signal-soft: #f6e4e1;
-  --ok: #1f6b4a;
-  --ok-soft: #dff0e7;
-  --warn: #9a6b16;
-  --warn-soft: #f5ecd6;
-  --danger: #8b2e2e;
-  --focus-ring: #c9a227;
+  /* —— Brand & signal (gold command) —— */
+  --navy: #c9b27a;
+  --navy-soft: #a8945f;
+  --accent: #c9b27a;
+  --accent-hover: #dfc892;
+  --accent-soft: rgba(201, 178, 122, 0.16);
+  --signal: #c45b4a;
+  --signal-soft: rgba(196, 91, 74, 0.2);
+  --ok: #5d9a72;
+  --ok-soft: rgba(93, 154, 114, 0.18);
+  --warn: #c9a04a;
+  --warn-soft: rgba(201, 160, 74, 0.18);
+  --danger: #c45b4a;
+  --danger-soft: rgba(196, 91, 74, 0.18);
+  --focus-ring: #c9b27a;
+  --gold: #c9b27a;
+  --burgundy: #6e2c32;
 
   /* —— Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 —— */
   --space-1: 4px;
@@ -66,17 +92,32 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
+  --space-page-y: var(--space-4);
+  --space-section-y: var(--space-5);
+  --gutter-page: var(--space-5);
+  --gutter-panel: var(--space-4);
 
   /* —— Radius / shadow / touch —— */
   --radius-sm: 3px;
   --radius: 6px;
   --radius-lg: 10px;
-  --shadow-soft: 0 1px 2px rgba(18, 24, 32, 0.04), 0 8px 24px rgba(18, 24, 32, 0.06);
-  --shadow-nav: 4px 0 24px rgba(8, 18, 28, 0.18);
-  --shadow-drawer: 0 12px 40px rgba(8, 18, 28, 0.22);
+  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 28px rgba(2, 8, 16, 0.35);
+  --shadow-nav: 6px 0 28px rgba(2, 6, 14, 0.45);
+  --shadow-drawer: 0 16px 48px rgba(2, 6, 14, 0.55);
   --touch-min: 44px;
   --focus-outline: 2px solid var(--focus-ring);
   --focus-offset: 2px;
+
+  /* —— Shell geometry —— */
+  --shell-rail-width: 15.25rem;
+  --shell-topbar-height: 3.35rem;
+  --inspector-width: 20rem;
+  --drawer-width: min(22rem, 92vw);
+
+  /* —— Motion —— */
+  --motion-fast: 120ms;
+  --motion-medium: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* —— Breakpoints (documentation / JS; media queries use literals) —— */
   --bp-phone: 390;
@@ -98,21 +139,22 @@
 
   font-family: var(--font-ui);
   font-size: var(--type-body);
-  line-height: 1.45;
+  line-height: var(--line-height-body);
 }
 
 /* Settings: high contrast / reduced motion / density (classes applied on body) */
 body.high-contrast {
-  --line: #1a1a1a;
-  --line-strong: #0a0a0a;
-  --ink: #050505;
-  --ink-soft: #2a2a2a;
-  --muted: #2a2a2a;
-  --paper: #ffffff;
-  --surface-paper: #ffffff;
-  --surface-raised: #ffffff;
-  --bg: #e8e8e8;
-  --focus-ring: #005fcc;
+  --line: #8aa0b8;
+  --line-strong: #c5d4e4;
+  --ink: #ffffff;
+  --ink-soft: #d5e0ec;
+  --muted: #d5e0ec;
+  --paper: #0a1422;
+  --surface-paper: #0a1422;
+  --surface-raised: #152840;
+  --bg: #000000;
+  --focus-ring: #7ad4ff;
+  --accent: #7ad4ff;
 }
 
 body.reduced-motion *,
@@ -126,15 +168,14 @@ body.reduced-motion *::after {
 
 body[data-density="compact"] {
   --space-page-y: var(--space-3);
+  --gutter-page: var(--space-4);
 }
 
-/* Global focus visibility for the final system */
 :focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }
 
-/* Archetype surfaces (final-ui-tokens.md) — structural hooks, not card chrome */
 .command-workspace,
 .entity-profile,
 .procedural-workspace,
